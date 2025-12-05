@@ -26,14 +26,27 @@ func findInvalid(start, stop int) int {
 	for i := start; i <= stop; i++ {
 		s := strconv.Itoa(i)
 		l := len(s)
-		if l%2 != 0 {
-			continue
-		}
 
-		if s[:l/2] == s[l/2:] {
-			ret += i
+		for k := 1; k <= l/2; k++ {
+			if l%k != 0 {
+				continue
+			}
+			if check(s, k) {
+				ret += i
+				break
+			}
 		}
 	}
 
 	return ret
+}
+
+func check(s string, l int) bool {
+	v := s[:l]
+	for i := 0; i < len(s); i += l {
+		if s[i:i+l] != v {
+			return false
+		}
+	}
+	return true
 }
