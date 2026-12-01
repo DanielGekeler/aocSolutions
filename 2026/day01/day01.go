@@ -23,7 +23,7 @@ func main() {
 		kvs = append(kvs, KV{K: k, V: v})
 	}
 
-	slices.SortFunc(kvs, func(a, b KV) int { return b.V - a.V })
+	slices.SortFunc(kvs, func(a, b KV) int { return a.V - b.V })
 
 	fmt.Println(kvs[0].K * kvs[1].K * kvs[2].K)
 }
