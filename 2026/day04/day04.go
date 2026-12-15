@@ -1,18 +1,22 @@
 package main
 
 import (
+	"bytes"
 	"fmt"
 	"os"
 	"strings"
 )
 
 func main() {
-	bytes, _ := os.ReadFile("input.txt")
+	file, _ := os.ReadFile("input.txt")
 	count := 0
-	for line := range strings.Lines(string(bytes)) {
+	for line := range strings.Lines(string(file)) {
 		count += newMethod(strings.TrimSpace(line))
 	}
 	fmt.Println(count)
+
+	// part 2
+	fmt.Println(newMethod(string(bytes.ReplaceAll(file, []byte{'\n'}, nil))))
 }
 
 func newMethod(s string) int {
